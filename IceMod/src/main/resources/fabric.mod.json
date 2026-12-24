@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "icemod",
+  "version": "${version}",
+  "name": "IceMod",
+  "description": "Client-side sprint assistance and conservative entity visibility optimizations.",
+  "authors": ["ItzShadowIce"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.itzshadowice.icemod.IceModClient"]
+  },
+  "mixins": ["icemod.client.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
