@@ -47,7 +47,7 @@ public final class IceClickClient implements ClientModInitializer {
 
         if (CONFIG.fastBreak && client.options.attackKey.isPressed()
                 && client.crosshairTarget instanceof BlockHitResult hit
-                && hit.getType() == BlockHitResult.Type.BLOCK) {
+                ) {
             BlockPos target = hit.getBlockPos();
             if (!target.equals(breakingPos)) {
                 client.interactionManager.attackBlock(target, hit.getSide());
@@ -64,7 +64,7 @@ public final class IceClickClient implements ClientModInitializer {
 
         if ((CONFIG.fastPlace || CONFIG.quickBridge) && client.options.useKey.isPressed()
                 && client.crosshairTarget instanceof BlockHitResult hit
-                && hit.getType() == BlockHitResult.Type.BLOCK) {
+                ) {
             // Reuses the current vanilla raycast hit. No extended reach or through-wall placement.
             client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND, hit);
         }
