@@ -1,23 +1,23 @@
 # CopyVersion
 
-A Fabric mod for Minecraft Java 1.21.11 / Java 21.
+CopyVersion is a Fabric mod for **Minecraft Java 1.21.11** (Java 21). It brings selected environmental and building features inspired by Minecraft Java 26.4 into a 1.21.11 world.
 
-## Current prototype (0.1.0)
-- Registers six new placeable blocks inspired by the Minecraft Java 26.4 Deep Freeze feature set.
-- Adds the blocks to the Building Blocks creative tab.
-- Includes English and Russian names.
-- Uses vanilla in-game textures as temporary visual references; no Mojang asset files are redistributed.
+## Current implementation
 
-## Planned work
-- Custom block geometry and behavior (crystal clusters, multi-part icicles, brittle ice cracking).
-- Ice Caves biome registration and natural underground generation below cold Overworld biomes.
-- Cave decoration, crystal patches, snow and ice formations.
-- Additional non-combat environmental features from the 26.4 update.
+- Packed Ice Bricks and Snow Bricks, with basic crafting recipes.
+- Calcite Pillar, using the vanilla pillar axis states.
+- Ice Crystal, using directional cluster placement, support checks, and low-level light.
+- Icicle, using vanilla pointed-dripstone placement and falling behavior.
+- Brittle Ice, which schedules itself to break shortly after an entity steps on it.
+- Ice cavern pockets generated naturally in newly generated chunks inside cold or snowy Overworld biomes. The generator uses a geode-style underground feature with an air cavity, packed-ice interior, calcite shell, and places Ice Crystals and Icicles on parts of the inner surface.
+- Russian and English translations, block models/states, item models, recipes, and self-drop loot tables.
 
-This is an early prototype, not a complete recreation of 26.4. The custom biome and generation are not implemented yet.
+## Important scope notes
+
+This is an **early compatibility port**, not a complete copy of 26.4. The underground generator currently creates rare ice-cavern pockets in cold biomes; it does not yet register a separate 3D `copyversion:ice_caves` biome in the Overworld biome source. Existing chunks are not retroactively changed: explore newly generated terrain. Some block textures still reference vanilla assets as placeholders.
+
+The Frostbite mob and Ice Ball attack are not included. The project is focused on blocks and environmental world generation.
 
 ## Build
-Use JDK 21 and run:
-`gradle build`
 
-The remapped mod JAR is produced in `build/libs/`.
+Run `gradle build` from this directory with JDK 21. The CI workflow in the repository builds the mod and uploads the JAR as the `CopyVersion-1.21.11` artifact.
