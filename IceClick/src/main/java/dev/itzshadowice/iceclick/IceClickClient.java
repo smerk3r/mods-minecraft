@@ -17,7 +17,6 @@ public final class IceClickClient implements ClientModInitializer {
 
     private KeyBinding openMenu;
     private BlockPos breakingPos;
-    private int tickCounter;
 
     @Override
     public void onInitializeClient() {
@@ -42,13 +41,9 @@ public final class IceClickClient implements ClientModInitializer {
             return;
         }
 
-        tickCounter++;
-        int interval = Math.max(1, CONFIG.intervalTicks);
-        if (tickCounter % interval != 0) return;
-
+        // No configurable interval: process held inputs on every client tick.
         if (CONFIG.fastBreak && client.options.attackKey.isPressed()
-                && client.crosshairTarget instanceof BlockHitResult hit
-                ) {
+                && client.crosshairTarget instanceof BlockHitResult hit) {
             BlockPos target = hit.getBlockPos();
             if (!target.equals(breakingPos)) {
                 client.interactionManager.attackBlock(target, hit.getSide());
@@ -56,17 +51,14 @@ public final class IceClickClient implements ClientModInitializer {
             } else {
                 client.interactionManager.updateBlockBreakingProgress(target, hit.getSide());
             }
-        } else {
-            if (breakingPos != null) {
-                client.interactionManager.cancelBlockBreaking();
-                breakingPos = null;
-            }
+        } else if (breakingPos != null) {
+            client.interactionManager.cancelBlockBreaking();
+            breakingPos = null;
         }
 
         if ((CONFIG.fastPlace || CONFIG.quickBridge) && client.options.useKey.isPressed()
-                && client.crosshairTarget instanceof BlockHitResult hit
-                ) {
-            // Reuses the current vanilla raycast hit. No extended reach or through-wall placement.
+                && client.crosshairTarget instanceof BlockHitResult hit) {
+            // Immediate first attempt and one repeat per client tick; vanilla/server cooldowns still apply.
             client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND, hit);
         }
     }
