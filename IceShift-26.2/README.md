@@ -14,3 +14,5 @@ When Shift is held as a screen opens, sneaking remains active while that screen 
 ## Build
 Run `gradle --no-daemon clean build` from this directory.
 The JAR is created in `build/libs/`.
+
+Project version: 1.0.3.
