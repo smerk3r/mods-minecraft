@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "iceclick",
+  "version": "${version}",
+  "name": "IceClick",
+  "description": "A lightweight client utility mod for repeat interactions, building assistance and resource reload diagnostics.",
+  "authors": ["ItzShadowIce"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.itzshadowice.iceclick.IceClickClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
