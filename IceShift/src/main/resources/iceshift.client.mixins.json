@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.itzshadowice.iceshift.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ClientPlayerEntityMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
