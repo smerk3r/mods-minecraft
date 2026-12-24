@@ -3,7 +3,7 @@ package dev.itzshadowice.icemod.mixin;
 import dev.itzshadowice.icemod.IceModConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.Frustum;
-import net.minecraft.client.render.entity.EntityRenderDispatcher;
+import net.minecraft.client.render.entity.EntityRenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.util.hit.HitResult;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-@Mixin(EntityRenderDispatcher.class)
+@Mixin(EntityRenderManager.class)
 public abstract class EntityRenderDispatcherMixin {
     private static final Map<Integer, VisibilityEntry> ICEMOD$CACHE = new HashMap<>();
 
@@ -40,7 +40,7 @@ public abstract class EntityRenderDispatcherMixin {
         if (entry != null && tick - entry.tick() < IceModConfig.visibilityCacheTicks) {
             blocked = entry.blocked();
         } else {
-            Vec3d camera = client.gameRenderer.getCamera().getPos();
+            Vec3d camera = client.gameRenderer.getCamera().getCameraPos();
             Vec3d target = entity.getBoundingBox().getCenter();
             HitResult hit = client.world.raycast(new RaycastContext(
                     camera, target, RaycastContext.ShapeType.COLLIDER,
