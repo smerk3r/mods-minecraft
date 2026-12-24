@@ -10,7 +10,6 @@ public final class IceClickScreen extends Screen {
     private ButtonWidget placeButton;
     private ButtonWidget bridgeButton;
     private ButtonWidget reloadButton;
-    private ButtonWidget intervalButton;
     private ButtonWidget distanceButton;
 
     public IceClickScreen() {
@@ -20,7 +19,7 @@ public final class IceClickScreen extends Screen {
     @Override
     protected void init() {
         int left = width / 2 - 105;
-        int top = height / 2 - 78;
+        int top = height / 2 - 65;
         breakButton = addDrawableChild(button(left, top, "Ice Break", () -> {
             IceClickClient.CONFIG.fastBreak = !IceClickClient.CONFIG.fastBreak;
             saveAndRefresh();
@@ -37,17 +36,7 @@ public final class IceClickScreen extends Screen {
             IceClickClient.CONFIG.reloadMonitor = !IceClickClient.CONFIG.reloadMonitor;
             saveAndRefresh();
         }));
-        intervalButton = addDrawableChild(button(left, top + 108, "Repeat interval", () -> {
-            int[] values = {1, 2, 3, 4, 8};
-            int current = IceClickClient.CONFIG.intervalTicks;
-            int next = 1;
-            for (int i = 0; i < values.length; i++) {
-                if (values[i] == current) next = values[(i + 1) % values.length];
-            }
-            IceClickClient.CONFIG.intervalTicks = next;
-            saveAndRefresh();
-        }));
-        distanceButton = addDrawableChild(button(left, top + 135, "Assist distance", () -> {
+        distanceButton = addDrawableChild(button(left, top + 108, "Assist distance", () -> {
             IceClickClient.CONFIG.assistDistance = IceClickClient.CONFIG.assistDistance % 4 + 1;
             saveAndRefresh();
         }));
@@ -71,7 +60,6 @@ public final class IceClickScreen extends Screen {
         placeButton.setMessage(toggle("Ice Place", IceClickClient.CONFIG.fastPlace));
         bridgeButton.setMessage(toggle("Quick Bridge", IceClickClient.CONFIG.quickBridge));
         reloadButton.setMessage(toggle("Ice Reload Monitor", IceClickClient.CONFIG.reloadMonitor));
-        intervalButton.setMessage(Text.literal("Repeat interval: " + IceClickClient.CONFIG.intervalTicks + " tick(s)"));
         distanceButton.setMessage(Text.literal("Assist distance: " + IceClickClient.CONFIG.assistDistance + " (display only)"));
     }
 
@@ -83,13 +71,13 @@ public final class IceClickScreen extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
         int panelLeft = width / 2 - 118;
-        int panelTop = height / 2 - 105;
-        context.fill(panelLeft, panelTop, panelLeft + 236, panelTop + 225, 0xEE101B2A);
+        int panelTop = height / 2 - 92;
+        context.fill(panelLeft, panelTop, panelLeft + 236, panelTop + 199, 0xEE101B2A);
         context.fill(panelLeft, panelTop, panelLeft + 236, panelTop + 3, 0xFF63D8FF);
         context.drawCenteredTextWithShadow(textRenderer, "ICECLICK", width / 2, panelTop + 12, 0xFFBDEEFF);
-        context.drawCenteredTextWithShadow(textRenderer, "Client utilities • 1.21.11", width / 2, panelTop + 25, 0xFF9BB5C8);
+        context.drawCenteredTextWithShadow(textRenderer, "Instant input • 1.21.11", width / 2, panelTop + 25, 0xFF9BB5C8);
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, "Right Shift • close with Esc", width / 2, panelTop + 205, 0xFF9BB5C8);
+        context.drawCenteredTextWithShadow(textRenderer, "Right Shift • close with Esc", width / 2, panelTop + 179, 0xFF9BB5C8);
     }
 
     @Override
