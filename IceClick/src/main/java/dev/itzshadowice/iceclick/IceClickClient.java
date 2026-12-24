@@ -7,6 +7,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import org.lwjgl.glfw.GLFW;
@@ -25,7 +26,7 @@ public final class IceClickClient implements ClientModInitializer {
                 "key.iceclick.open",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.iceclick.general"
+                KeyBinding.Category.create(Identifier.of("iceclick", "general"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onEndTick);
