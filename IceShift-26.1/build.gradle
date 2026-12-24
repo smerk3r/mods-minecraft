@@ -11,10 +11,12 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 }
 
+def generatedModVersion = project.version.toString()
+
 processResources {
-    inputs.property 'version', project.version
+    inputs.property 'version', generatedModVersion
     filesMatching('fabric.mod.json') {
-        expand 'version': project.version
+        expand 'version': generatedModVersion
     }
 }
 
