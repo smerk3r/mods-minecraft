@@ -26,7 +26,8 @@ public abstract class LocalPlayerMixin {
     private void iceshift$keepSneakingWhileScreenOpen(CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
 
-        if (client.screen == null) {
+        // In Minecraft 26.2, screen ownership moved from Minecraft to Gui.
+        if (client.gui.screen() == null) {
             iceshift$screenWasOpen = false;
             iceshift$sneakLatched = false;
             return;
