@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "copyversion",
+  "version": "${version}",
+  "name": "CopyVersion",
+  "description": "A Fabric content port prototype bringing selected 26.4-style blocks to Minecraft 1.21.11.",
+  "authors": ["ItzShadowIce"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.copyversion.CopyVersion"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
