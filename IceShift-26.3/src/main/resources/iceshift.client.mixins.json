@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "dev.itzshadowice.iceshift.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["LocalPlayerMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
