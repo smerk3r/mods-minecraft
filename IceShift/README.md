@@ -9,14 +9,16 @@
 
 ## What it does
 
-When you hold **Shift** and open an inventory or another screen (chest, crafting table, furnace, anvil, barrel, and similar interfaces), IceShift keeps the sneak input active. Releasing Shift while the screen is open releases sneak as well. Once the screen closes, vanilla Minecraft handles Shift normally again.
+If you open an inventory or container screen while sneaking (for example, hold Shift and right-click a shulker box), IceShift remembers that sneak state. You can then release Shift: your character remains crouched while the screen is open. The sneak state is released when you close the screen.
 
-IceShift modifies the existing vanilla player-input state before Minecraft sends its normal input packet. It does not send extra keep-alive packets, scan the world, or run background tasks.
+This is separate from the inventory's normal Shift-click behavior: Shift-clicking items still uses the physical Shift key, so item transfers work as vanilla Minecraft expects.
+
+IceShift updates the vanilla player-input state. It does not send extra keep-alive packets, scan the world, or run background tasks.
 
 ## Install
 
 1. Install Fabric Loader for Minecraft 1.21.11.
-2. Put `IceShift-1.0.0.jar` in your `.minecraft/mods` folder.
+2. Put `IceShift-1.0.1.jar` in your `.minecraft/mods` folder.
 
 This is a client-side mod. The server and other players do not need IceShift installed.
 
@@ -34,7 +36,7 @@ The mod JAR will be in `build/libs/`.
 
 | Minecraft | Loader | Java | Status |
 |---|---|---:|---|
-| 1.21.11 | Fabric | 21 | Source configured; build and in-game test pending |
+| 1.21.11 | Fabric | 21 | Build checked in GitHub Actions; in-game behavior should still be tested |
 
 ## License
 
