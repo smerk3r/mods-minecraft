@@ -22,7 +22,7 @@ public final class BrittleIceBlock extends Block {
     @Override
     public void onSteppedOn(World world, BlockPos pos, BlockState state, Entity entity) {
         super.onSteppedOn(world, pos, state, entity);
-        if (!world.isClient && world.getBlockState(pos).isOf(this)) {
+        if (!world.isClient() && world.getBlockState(pos).isOf(this)) {
             world.scheduleBlockTick(pos, this, BREAK_DELAY_TICKS);
         }
     }
