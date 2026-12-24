@@ -32,7 +32,7 @@ public final class IceClickConfig {
             reloadMonitor = Boolean.parseBoolean(p.getProperty("reloadMonitor", "true"));
             assistDistance = clamp(parseInt(p.getProperty("assistDistance"), 1), 1, 4);
         } catch (IOException ignored) {
-            // Keep safe defaults if the config cannot be read.
+            // Keep safe defaults if the config cannot be read. IceClick repeats input every client tick.
         }
     }
 
