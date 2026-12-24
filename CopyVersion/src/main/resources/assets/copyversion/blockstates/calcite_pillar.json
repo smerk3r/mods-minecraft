@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"copyversion:block/calcite_pillar"}}}
+{
+  "variants": {
+    "axis=x": {"model": "copyversion:block/calcite_pillar", "x": 90, "y": 90},
+    "axis=y": {"model": "copyversion:block/calcite_pillar"},
+    "axis=z": {"model": "copyversion:block/calcite_pillar", "x": 90}
+  }
+}
