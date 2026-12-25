@@ -2,64 +2,44 @@ package dev.itzshadowice.iceclick;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import net.minecraft.util.Hand;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.BlockHitResult;
 
 public final class IceClickClient implements ClientModInitializer {
-    public static final IceClickConfig CONFIG = new IceClickConfig();
-
-    private KeyBinding openMenu;
     private BlockPos breakingPos;
 
     @Override
     public void onInitializeClient() {
-        CONFIG.load();
-        openMenu = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.iceclick.open",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.create(Identifier.of("iceclick", "general"))
-        ));
-
         ClientTickEvents.END_CLIENT_TICK.register(this::onEndTick);
     }
 
-    private void onEndTick(MinecraftClient client) {
-        if (openMenu.wasPressed()) {
-            client.setScreen(new IceClickScreen());
-        }
-
-        if (client.player == null || client.world == null || client.interactionManager == null) {
+    private void onEndTick(Minecraft client) {
+        if (client.player == null || client.level == null || client.gameMode == null) {
             breakingPos = null;
             return;
         }
 
-        // No configurable interval: process held inputs on every client tick.
-        if (CONFIG.fastBreak && client.options.attackKey.isPressed()
-                && client.crosshairTarget instanceof BlockHitResult hit) {
+        // Fast Break is enabled by default. Vanilla block progress and server rules still apply.
+        if (client.options.keyAttack.isDown()
+                && client.hitResult instanceof BlockHitResult hit) {
             BlockPos target = hit.getBlockPos();
             if (!target.equals(breakingPos)) {
-                client.interactionManager.attackBlock(target, hit.getSide());
-                breakingPos = target.toImmutable();
+                client.gameMode.startDestroyBlock(target, hit.getDirection());
+                breakingPos = target.immutable();
             } else {
-                client.interactionManager.updateBlockBreakingProgress(target, hit.getSide());
+                client.gameMode.continueDestroyBlock(target, hit.getDirection());
             }
         } else if (breakingPos != null) {
-            client.interactionManager.cancelBlockBreaking();
+            client.gameMode.stopDestroyBlock();
             breakingPos = null;
         }
 
-        if ((CONFIG.fastPlace || CONFIG.quickBridge) && client.options.useKey.isPressed()
-                && client.crosshairTarget instanceof BlockHitResult hit) {
-            // Immediate first attempt and one repeat per client tick; vanilla/server cooldowns still apply.
-            client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND, hit);
+        // Fast Place is enabled by default. Normal game/server interaction checks remain active.
+        if (client.options.keyUse.isDown()
+                && client.hitResult instanceof BlockHitResult hit) {
+            client.gameMode.useItemOn(client.player, InteractionHand.MAIN_HAND, hit);
         }
     }
 }
