@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 public final class IceClickClient implements ClientModInitializer {
     private BlockPos breakingPos;
@@ -52,9 +53,13 @@ public final class IceClickClient implements ClientModInitializer {
             breakingPos = null;
         }
 
-        // Fast Place is enabled by default. Normal game/server interaction checks remain active.
+        // Fast Place: only a real block hit within four blocks is accepted.
+        // A MISS/air hit is never passed to the interaction manager.
         if (client.options.keyUse.isDown()
-                && client.hitResult instanceof BlockHitResult hit) {
+                && client.hitResult instanceof BlockHitResult hit
+                && hit.getType() == HitResult.Type.BLOCK
+                && !client.level.getBlockState(hit.getBlockPos()).isAir()
+                && client.player.getEyePosition().distanceToSqr(hit.getLocation()) <= 16.0) {
             client.gameMode.useItemOn(client.player, InteractionHand.MAIN_HAND, hit);
         }
     }
