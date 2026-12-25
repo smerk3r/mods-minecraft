@@ -1,4 +1,4 @@
-name: Build LavaClick 26.3
+name: Build LavaMod 2.0.0 (Minecraft 26.3)
 
 on:
   push:
@@ -27,10 +27,10 @@ jobs:
         with:
           gradle-version: "9.6.0"
       - name: Build mod
-        run: gradle build
+        run: gradle clean build
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: LavaClick-1.0.1-26.3
-          path: IceClick/build/libs/LavaClick-1.0.1-26.3.jar
+          name: LavaMod-2.0.0-26.3
+          path: IceClick/build/libs/LavaMod-2.0.0-26.3.jar
           if-no-files-found: error
