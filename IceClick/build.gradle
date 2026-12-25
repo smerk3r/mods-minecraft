@@ -29,6 +29,7 @@ java {
 }
 
 jar {
+    archiveFileName = 'LavaClick-1.0.1-26.3.jar'
     from('LICENSE') {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
