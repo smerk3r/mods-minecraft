@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "iceclick",
+  "id": "lavaclick",
   "version": "${version}",
-  "name": "IceClick",
-  "description": "A lightweight client utility mod for repeat interactions, building assistance and resource reload diagnostics.",
+  "name": "LavaClick",
+  "description": "A lightweight client utility that repeats normal block breaking and placement input while the buttons are held.",
   "authors": ["ItzShadowIce"],
   "license": "MIT",
   "environment": "client",
@@ -11,9 +11,9 @@
     "client": ["dev.itzshadowice.iceclick.IceClickClient"]
   },
   "depends": {
-    "fabricloader": ">=0.18.0",
-    "minecraft": "1.21.11",
-    "java": ">=21",
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25",
     "fabric-api": "*"
   }
 }
