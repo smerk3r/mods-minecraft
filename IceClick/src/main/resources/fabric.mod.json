@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "lavaclick",
+  "id": "lavamod",
   "version": "${version}",
-  "name": "LavaClick",
-  "description": "A lightweight client utility that repeats normal block breaking and placement input while the buttons are held.",
+  "name": "LavaMod",
+  "description": "Lightweight client-side movement, interaction and rendering optimizations.",
   "authors": ["ItzShadowIce"],
   "license": "MIT",
   "environment": "client",
