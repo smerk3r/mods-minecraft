@@ -1,4 +1,4 @@
-name: Build IceClick
+name: Build LavaClick 26.3
 
 on:
   push:
@@ -22,13 +22,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.0"
       - name: Build mod
         run: gradle build
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: IceClick-1.21.11
-          path: IceClick/build/libs/*.jar
+          name: LavaClick-1.0.1-26.3
+          path: IceClick/build/libs/LavaClick-1.0.1-26.3.jar
           if-no-files-found: error
